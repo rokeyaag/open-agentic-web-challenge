@@ -1,7 +1,7 @@
 {
   "protocol": "nsdeploy-agent-mcp/v1",
-  "network": "site_assistant",
-  "front_man": "site_assistant",
+  "network": "relief_bridge",
+  "front_man": "relief_coordinator",
   "available": false,
   "reason": "This is a static bundle; a public MCP facade requires an application host."
 }

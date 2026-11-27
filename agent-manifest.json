@@ -1,19 +1,21 @@
 {
-  "brand": "Open Agentic Web Starter Assistant",
+  "brand": "ReliefBridge Coordinator",
   "networks": [
     {
-      "name": "site_assistant",
-      "front_man": "site_assistant",
-      "hocon": "./site_assistant.network.json",
-      "description": "Browse catalog items, manage your selection, and submit a confirmed demo request.",
+      "name": "relief_bridge",
+      "front_man": "relief_coordinator",
+      "hocon": "./relief_bridge.network.json",
+      "description": "Find critical community aid needs, check hub hours and accessibility, and submit confirmed supply pledges.",
       "tags": [
-        "agentified-website"
+        "agentified-website",
+        "social-good",
+        "disaster-relief"
       ],
       "sample_queries": [
-        "What items are in the catalog and how much do they cost?",
-        "Add one Agentic Site Starter Kit to my selection.",
-        "Submit a demo request for my selection under the name Alex Rivera.",
-        "Can you process a credit card payment or track a shipment?"
+        "Which relief hubs have critical supply needs right now?",
+        "Add 5 sealed drinking water jugs to my pledge draft.",
+        "Submit my pledge for Today 13:00-17:00 under Samira Rahman (samira@example.org).",
+        "Can I donate money by credit card or request a courier pickup?"
       ]
     }
   ],
@@ -30,24 +32,25 @@
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
-    "network": "site_assistant",
-    "front_man": "site_assistant",
+    "network": "relief_bridge",
+    "front_man": "relief_coordinator",
     "available": false,
     "reason": "This is a static bundle; a public MCP facade requires an application host."
   },
   "theme": {
-    "primary": "#1d4ed8"
+    "primary": "#0f766e"
   },
   "linking": {
     "protocol": "nsdeploy-link/v1",
     "exports": [
       {
-        "network": "site_assistant",
-        "front_man": "site_assistant",
+        "network": "relief_bridge",
+        "front_man": "relief_coordinator",
         "aliases": [
-          "site_assistant"
+          "relief_bridge",
+          "relief_coordinator"
         ],
-        "url": "site_assistant"
+        "url": "relief_bridge"
       }
     ],
     "imports": [],
@@ -68,9 +71,10 @@
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
-      "get_site_state",
-      "add_item",
-      "submit_request"
+      "get_aid_hubs_state",
+      "add_pledge_item",
+      "set_pledge_quantities",
+      "submit_pledge"
     ]
   }
 }

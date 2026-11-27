@@ -3,54 +3,91 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Open Agentic Web Starter</title>
+    <title>ReliefBridge — Open Agentic Community Aid Matcher</title>
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="js/app.js"></script>
     <script type="module" src="site.js"></script>
   </head>
   <body>
     <header class="site-header">
-      <h1>Open Agentic Web Starter</h1>
-      <p id="site-overview">A starter open agentic website built on standard HTML, CSS, ES modules, JSON, and the browser agent runtime.</p>
+      <p class="eyebrow">Open Agentic Web · Social Good</p>
+      <h1>ReliefBridge</h1>
+      <p id="site-overview">A browser-first community aid matcher connecting volunteers with verified urgent supply needs across local relief hubs—open to external partner agents and embeddable on any community site.</p>
     </header>
 
     <main class="site-main">
-      <section aria-labelledby="catalog-heading">
-        <h2 id="catalog-heading">Catalog</h2>
-        <div id="catalog-list" class="catalog-grid"></div>
+      <section aria-labelledby="hubs-heading">
+        <h2 id="hubs-heading">Active Relief Hubs</h2>
+        <div id="hubs-list" class="card-grid"></div>
       </section>
 
-      <section class="workspace-grid" aria-label="Selection and Request">
-        <section class="panel" aria-labelledby="selection-heading">
-          <h2 id="selection-heading">Your Selection (<span id="selection-count">0</span>)</h2>
-          <ul id="selection-list"></ul>
-          <p class="total-row">Estimated total: <strong id="selection-total">Free</strong></p>
+      <section aria-labelledby="needs-heading">
+        <div class="section-bar">
+          <h2 id="needs-heading">Verified Urgent Needs</h2>
+          <div class="filters">
+            <label for="hub-filter">Hub
+              <select id="hub-filter"></select>
+            </label>
+            <label for="priority-filter">Priority
+              <select id="priority-filter">
+                <option value="all">All priorities</option>
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="standard">Standard</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="needs-list" class="card-grid"></div>
+      </section>
+
+      <section class="workspace-grid" aria-label="Pledge Draft and Submission">
+        <section class="panel" aria-labelledby="draft-heading">
+          <h2 id="draft-heading">Your Pledge Draft (<span id="pledge-draft-count">0</span> units)</h2>
+          <ul id="pledge-draft-list"></ul>
+          <p id="intake-rules" class="helper-note">Intake rules: sealed, unexpired supplies only. Volunteers choose a drop-off window and confirm pledges before submission.</p>
         </section>
 
-        <section class="panel" aria-labelledby="request-heading">
-          <h2 id="request-heading">Submit Demo Request</h2>
-          <form id="request-form">
+        <section class="panel" aria-labelledby="pledge-heading">
+          <h2 id="pledge-heading">Confirm Supply Pledge</h2>
+          <form id="pledge-form">
             <label for="visitor-name">Your name</label>
-            <input id="visitor-name" name="visitorName" type="text" required maxlength="80" placeholder="Alex Rivera">
+            <input id="visitor-name" name="visitorName" type="text" required maxlength="80" placeholder="Samira Rahman">
 
-            <label for="visitor-note">Project note (optional)</label>
-            <textarea id="visitor-note" name="note" rows="3" maxlength="240" placeholder="Optional details for your demo request"></textarea>
+            <label for="visitor-contact">Phone or email (for drop-off coordination)</label>
+            <input id="visitor-contact" name="contact" type="text" required minlength="5" maxlength="100" placeholder="samira@example.org">
 
-            <button type="submit">Submit demo request</button>
+            <label for="dropoff-window">Drop-off window</label>
+            <select id="dropoff-window" name="dropoffWindow"></select>
+
+            <label for="visitor-note">Note for hub coordinator (optional)</label>
+            <textarea id="visitor-note" name="note" rows="2" maxlength="240" placeholder="Arriving with two sealed cartons"></textarea>
+
+            <button type="submit">Submit supply pledge</button>
           </form>
-          <p id="request-confirmation" class="confirmation" role="status" hidden></p>
+          <p id="pledge-confirmation" class="confirmation" role="status" hidden></p>
         </section>
       </section>
 
-      <section class="panel" aria-labelledby="info-heading">
-        <h2 id="info-heading">Site Info</h2>
-        <p id="site-contact">Demo requests stay in page memory only; no payment is processed and no server backend is required. Replace this starter content with your hackathon app.</p>
+      <section class="workspace-grid" aria-label="Community Embed Widget and Limits">
+        <section class="panel" aria-labelledby="embed-heading">
+          <h2 id="embed-heading">Embeddable Needs Bridge (For Any Community Site)</h2>
+          <p id="embed-note">Any neighborhood blog, campus site, or partner portal can embed live ReliefBridge needs with two lines of HTML, or call our public agent network through its CORS-enabled action bridge.</p>
+          <pre id="embed-snippet" class="code-box"></pre>
+          <button id="copy-embed-btn" type="button">Copy embed snippet</button>
+          <p id="copy-embed-status" class="helper-note" role="status"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="limits-heading">
+          <h2 id="limits-heading">Demo Scope &amp; Guidelines</h2>
+          <p id="unsupported-note">Demo pledges stay in page memory only. ReliefBridge does not accept cash or card payments, arrange courier pickups, issue tax receipts, or expose other volunteers' private contact records.</p>
+        </section>
       </section>
 
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Ask Open Agentic Web Starter</h2>
-        <p>Ask about the catalog, add items to your selection, or submit a demo request right in your browser.</p>
-        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <h2 id="assistant-heading">Ask ReliefBridge Coordinator</h2>
+        <p>Ask about critical hub needs, check accessibility or drop-off hours, build a supply pledge, or submit a confirmed pledge in your browser.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm every pledge before it is recorded.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>

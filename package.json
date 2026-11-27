@@ -1,12 +1,12 @@
 {
-  "name": "open-agentic-web-starter",
-  "version": "0.1.0",
+  "name": "relief-bridge-open-agentic-web",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Open Agentic Web Challenge starter website conforming to the Worldwide Agentic Web MVP specification.",
+  "description": "ReliefBridge: Disaster & Community Aid Matcher + Embeddable Needs Bridge for the Open Agentic Web Challenge.",
   "scripts": {
-    "build": "node tools/scripts/build_network.mjs site_assistant.hocon --manifest agent-manifest.json",
-    "check": "node tools/scripts/build_network.mjs site_assistant.hocon --manifest agent-manifest.json --check",
+    "build": "node tools/scripts/build_network.mjs relief_bridge.hocon --manifest agent-manifest.json",
+    "check": "node tools/scripts/build_network.mjs relief_bridge.hocon --manifest agent-manifest.json --check",
     "test": "node --test \"tests/*.test.mjs\"",
     "serve": "node tools/scripts/serve_site.mjs . --port 8080",
     "check-partner": "node tools/scripts/check_partner.mjs"

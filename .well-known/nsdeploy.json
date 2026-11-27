@@ -2,12 +2,13 @@
   "protocol": "nsdeploy-link/v1",
   "exports": [
     {
-      "network": "site_assistant",
-      "front_man": "site_assistant",
+      "network": "relief_bridge",
+      "front_man": "relief_coordinator",
       "aliases": [
-        "site_assistant"
+        "relief_bridge",
+        "relief_coordinator"
       ],
-      "url": "site_assistant"
+      "url": "relief_bridge"
     }
   ],
   "imports": [],

@@ -1,17 +1,17 @@
 import { App } from "./js/app.js";
 
 /**
- * Boots the Open Agentic Web browser runtime in #agent-app and provides
- * visitor-friendly confirmation dialogs for irreversible site actions.
+ * Boots the ReliefBridge browser agent runtime in #agent-app and renders
+ * human-readable confirmation dialogs before submitting supply pledges.
  */
 export class AssistantMount {
-  static GREETING = "I can answer questions about the catalog on this page, add items to your selection, and help submit a demo request after you confirm.";
+  static GREETING = "I can help you find critical supply needs across local relief hubs, build a supply pledge draft, and submit your pledge after you confirm.";
 
   static DIALOGS = {
-    submit_request: {
-      title: "Submit this request?",
-      sentence: "This will submit a demo request for the selected items below.",
-      confirm: "Submit request",
+    submit_pledge: {
+      title: "Confirm this supply pledge?",
+      sentence: "This will record a demo supply pledge for the items and drop-off window below.",
+      confirm: "Submit pledge",
       decline: "Keep editing",
     },
   };
@@ -35,7 +35,7 @@ export class AssistantMount {
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
+        : "Assistant connected to ReliefBridge.";
       if (!needsKey) {
         AssistantMount.greet();
       }
@@ -119,15 +119,18 @@ export class AssistantMount {
   }
 
   static reviewDetails(action, args) {
-    if (action === "submit_request") {
-      const check = App.page.checkRequest(args);
+    if (action === "submit_pledge") {
+      const check = App.page.checkPledge(args);
       if (!check.ok) {
         return { refusal: check.reason };
       }
       const details = {
         Items: check.itemsSummary,
-        Total: check.total,
+        "Total units": check.totalUnits,
+        "Relief hubs": check.hubsSummary,
+        "Drop-off window": check.dropoffWindow,
         Name: check.visitorName,
+        Contact: check.contact,
       };
       if (check.note) {
         details.Note = check.note;

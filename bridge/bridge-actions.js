@@ -2,8 +2,9 @@ import { SiteData } from "../js/site-data.js";
 import { trustedHtml } from "../runtime/trusted-types.js";
 
 /**
- * Shares read-only public catalog and page facts with calling agentic websites
- * through the cross-origin action bridge frame.
+ * Shares public, read-only relief hub info and remaining supply needs
+ * with any external agentic website calling ReliefBridge via the action bridge.
+ * Never exposes visitor drafts or private contact details.
  */
 class BridgeActions {
   static EVERY_SITE = ["*"];
@@ -15,8 +16,8 @@ class BridgeActions {
 
   static readStateAction() {
     return {
-      name: "get_site_state",
-      description: "Read the public catalog items, prices, and site facts from this page. Changes nothing. Call this before answering about available items or pricing.",
+      name: "get_aid_hubs_state",
+      description: "Read public relief hubs, hours, accessibility notes, drop-off windows, and verified urgent supply needs with remaining quantities. Changes nothing. Call this before answering about relief supplies or hubs.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.EVERY_SITE,
@@ -33,16 +34,23 @@ class BridgeActions {
     const page = await BridgeActions.readPage(BridgeActions.PAGE);
     return {
       siteName: SiteData.SITE_NAME,
-      catalog: SiteData.CATALOG.map((item) => ({
-        id: item.id,
-        name: item.name,
-        category: item.category,
-        priceCents: item.priceCents,
-        summary: item.summary,
+      dropoffWindows: [...SiteData.DROPOFF_WINDOWS],
+      hubs: SiteData.HUBS.map((hub) => ({ ...hub })),
+      needs: SiteData.NEEDS.map((need) => ({
+        id: need.id,
+        hubId: need.hubId,
+        name: need.name,
+        category: need.category,
+        unit: need.unit,
+        neededQty: need.neededQty,
+        remainingQty: Math.max(0, need.neededQty - need.pledgedQty),
+        priority: need.priority,
+        notes: need.notes,
       })),
       facts: {
-        overview: page.querySelector("#site-overview")?.textContent.trim() || "",
-        contact: page.querySelector("#site-contact")?.textContent.trim() || "",
+        mission: page.querySelector("#site-overview")?.textContent.trim() || "",
+        intakeRules: page.querySelector("#intake-rules")?.textContent.trim() || "",
+        unsupported: page.querySelector("#unsupported-note")?.textContent.trim() || "",
       },
     };
   }
