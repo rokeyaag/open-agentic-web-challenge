@@ -303,6 +303,8 @@ export class App {
       const el = document.querySelector(`#${id}`);
       facts[key] = el ? App.plain(el.textContent) : "";
     }
+    const recallLink = document.querySelector("#partner-recall-link");
+    facts.partnerRecallUrl = recallLink?.href || "https://chen931222.github.io/recalled/";
     return facts;
   }
 

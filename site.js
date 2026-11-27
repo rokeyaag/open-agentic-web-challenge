@@ -5,7 +5,7 @@ import { App } from "./js/app.js";
  * human-readable confirmation dialogs before submitting supply pledges.
  */
 export class AssistantMount {
-  static GREETING = "I can help you find critical supply needs across local relief hubs, build a supply pledge draft, and submit your pledge after you confirm.";
+  static GREETING = "I can help you find critical supply needs across local relief hubs, check baby-gear recall safety with Recalled? (after your consent), build a supply pledge draft, and submit your pledge once you confirm.";
 
   static DIALOGS = {
     submit_pledge: {

@@ -5,7 +5,7 @@
       "name": "relief_bridge",
       "front_man": "relief_coordinator",
       "hocon": "./relief_bridge.network.json",
-      "description": "Find critical community aid needs, check hub hours and accessibility, and submit confirmed supply pledges.",
+      "description": "Find critical community aid needs, check baby-gear recall safety via Recalled?, and submit confirmed supply pledges.",
       "tags": [
         "agentified-website",
         "social-good",
@@ -15,6 +15,7 @@
         "Which relief hubs have critical supply needs right now?",
         "Add 5 sealed drinking water jugs to my pledge draft.",
         "Submit my pledge for Today 13:00-17:00 under Samira Rahman (samira@example.org).",
+        "Check if a Fisher-Price Rock 'n Play sleeper is safe to donate as baby gear.",
         "Can I donate money by credit card or request a courier pickup?"
       ]
     }
@@ -24,11 +25,13 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "https://chen931222.github.io"
+  ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local agents and page-local actions only."
+    "note": "Local agents, page-local actions, and listed partner networks called after visitor approval."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

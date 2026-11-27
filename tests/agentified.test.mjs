@@ -222,9 +222,20 @@ class ReliefBridgeTest {
     assert.ok(instructions.includes("Never invent prices, availability, times, IDs, order numbers or statuses."));
     assert.ok(instructions.includes("Offer only what your tools can do."));
     assert.ok(instructions.includes("Never ask for passwords or payment card details."));
-    assert.ok(instructions.includes("This site does not accept cash or card payments, arrange courier pickups"));
+    assert.ok(instructions.includes("This site does not support user accounts") || instructions.includes("This site does not accept cash or card payments, arrange courier pickups"));
     assert.ok(instructions.includes("Do not ask the visitor to confirm an irreversible action"));
     assert.equal(loaded.manifest.peer_policy.mode, "closed");
+    let callsPartner = false;
+    for (const ref of front.tools || []) {
+      if (loaded.network.classifyTool(ref).kind === "remote") {
+        callsPartner = true;
+      }
+    }
+    assert.equal(callsPartner, true, "Front agent should declare the Recalled? partner network.");
+    assert.equal(instructions.includes("Partner tools ask another site's assistant"), callsPartner);
+    assert.ok(instructions.includes("always give its link from website_get_aid_hubs_state"));
+    const state = await ReliefBridgeTest.readState(await ReliefBridgeTest.registry());
+    assert.equal(state.facts.partnerRecallUrl, "https://chen931222.github.io/recalled/");
   }
 
   static async bridgeActions() {

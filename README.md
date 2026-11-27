@@ -63,5 +63,12 @@ npm run serve
 3. Try asking:
    - `"Which relief hubs have critical supply needs right now?"`
    - `"Add 5 sealed drinking water jugs to my pledge draft."`
+   - `"Check if a Fisher-Price Rock 'n Play sleeper is safe to donate as baby gear."`
    - `"Submit my pledge for Today 13:00-17:00 under Samira Rahman (samira@example.org)."`
 4. When finished on `127.0.0.1`, remove your key via **Delete setup** under **Advanced settings (optional)** and close the tab.
+
+## Linked Sites
+
+- **Recalled? (`https://chen931222.github.io/recalled/recall_check`):** ReliefBridge can ask Recalled? whether second-hand baby and kids gear appears in official U.S. CPSC or Health Canada recall notices. Before any request is sent, the browser shows a consent card naming `Recalled? Safety Check` (`chen931222.github.io`) and the first 140 characters of the request; **Always allow** skips the card for that host until the page reloads. ReliefBridge never sends names, emails, or phone numbers in partner requests.
+- **Calling ReliefBridge from other sites:** Any external Open Agentic Web site can call `https://relief-bridge-sigma.vercel.app/relief_bridge` and read live public hub needs through `bridge/bridge-actions.js` (`get_aid_hubs_state`).
+
