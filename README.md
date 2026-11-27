@@ -36,7 +36,8 @@ Built for the **Open Agentic Web Challenge** (Social Good), **ReliefBridge** con
 ├── tests/                            # Node.js integration & conformance tests
 ├── scripts/                          # Official build_network, serve_site & check_partner scripts
 ├── templates/                        # Official HOCON & bridge templates used by build_network
-└── _headers                          # CORS & sandbox CSP headers for static hosting
+├── _headers                          # CORS & sandbox CSP headers (Netlify / Cloudflare Pages)
+└── vercel.json                       # CORS & sandbox CSP headers (Vercel)
 ```
 
 ## Quick Start (Node.js 22+)
