@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "site_assistant"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

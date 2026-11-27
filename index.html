@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Open Agentic Web Starter</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Open Agentic Web Starter</h1>
+      <p id="site-overview">A starter open agentic website built on standard HTML, CSS, ES modules, JSON, and the browser agent runtime.</p>
+    </header>
+
+    <main class="site-main">
+      <section aria-labelledby="catalog-heading">
+        <h2 id="catalog-heading">Catalog</h2>
+        <div id="catalog-list" class="catalog-grid"></div>
+      </section>
+
+      <section class="workspace-grid" aria-label="Selection and Request">
+        <section class="panel" aria-labelledby="selection-heading">
+          <h2 id="selection-heading">Your Selection (<span id="selection-count">0</span>)</h2>
+          <ul id="selection-list"></ul>
+          <p class="total-row">Estimated total: <strong id="selection-total">Free</strong></p>
+        </section>
+
+        <section class="panel" aria-labelledby="request-heading">
+          <h2 id="request-heading">Submit Demo Request</h2>
+          <form id="request-form">
+            <label for="visitor-name">Your name</label>
+            <input id="visitor-name" name="visitorName" type="text" required maxlength="80" placeholder="Alex Rivera">
+
+            <label for="visitor-note">Project note (optional)</label>
+            <textarea id="visitor-note" name="note" rows="3" maxlength="240" placeholder="Optional details for your demo request"></textarea>
+
+            <button type="submit">Submit demo request</button>
+          </form>
+          <p id="request-confirmation" class="confirmation" role="status" hidden></p>
+        </section>
+      </section>
+
+      <section class="panel" aria-labelledby="info-heading">
+        <h2 id="info-heading">Site Info</h2>
+        <p id="site-contact">Demo requests stay in page memory only; no payment is processed and no server backend is required. Replace this starter content with your hackathon app.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Open Agentic Web Starter</h2>
+        <p>Ask about the catalog, add items to your selection, or submit a demo request right in your browser.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
