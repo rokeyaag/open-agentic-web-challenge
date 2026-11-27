@@ -5,11 +5,11 @@
   "type": "module",
   "description": "ReliefBridge: Disaster & Community Aid Matcher + Embeddable Needs Bridge for the Open Agentic Web Challenge.",
   "scripts": {
-    "build": "node tools/scripts/build_network.mjs relief_bridge.hocon --manifest agent-manifest.json",
-    "check": "node tools/scripts/build_network.mjs relief_bridge.hocon --manifest agent-manifest.json --check",
+    "build": "node scripts/build_network.mjs relief_bridge.hocon --manifest agent-manifest.json",
+    "check": "node scripts/build_network.mjs relief_bridge.hocon --manifest agent-manifest.json --check",
     "test": "node --test \"tests/*.test.mjs\"",
-    "serve": "node tools/scripts/serve_site.mjs . --port 8080",
-    "check-partner": "node tools/scripts/check_partner.mjs"
+    "serve": "node scripts/serve_site.mjs . --port 8080",
+    "check-partner": "node scripts/check_partner.mjs"
   },
   "engines": {
     "node": ">=22.0.0"

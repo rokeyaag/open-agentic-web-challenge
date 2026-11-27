@@ -34,7 +34,8 @@ Built for the **Open Agentic Web Challenge** (Social Good), **ReliefBridge** con
 │   └── bridge-actions.js             # Read-only public needs shared with peer sites
 ├── runtime/                          # Unchanged browser agent runtime
 ├── tests/                            # Node.js integration & conformance tests
-├── tools/                            # Official build_network, serve_site & check_partner scripts
+├── scripts/                          # Official build_network, serve_site & check_partner scripts
+├── templates/                        # Official HOCON & bridge templates used by build_network
 └── _headers                          # CORS & sandbox CSP headers for static hosting
 ```
 
