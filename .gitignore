@@ -1,5 +1,7 @@
 node_modules/
 .vercel/
+.env.local
+video_build/
 .DS_Store
 Thumbs.db
 *.log
